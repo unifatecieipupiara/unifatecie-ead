@@ -868,6 +868,8 @@ Copiar
     }
     footer .back-link:hover { text-decoration: underline; }
   </style>
+  <!-- Contato de cada colaboradora (links ?c=nome) -->
+  <script src="contato.js"></script>
 </head>
   
 <body>
@@ -3402,7 +3404,7 @@ Copiar
       <h3>Outras opções de 2ª Graduação</h3>
       <p>Temos <strong>mais de 50 cursos</strong> de 2ª Graduação, mas as opções dependem da sua 1ª graduação. Fale com a gente e confira quais cursos você pode fazer.</p>
     </div>
-    <a class="btn-wpp-card" href="https://wa.me/5574981270882?text=Ol%C3%A1%21%20Vi%20a%20Fatecie%20Black%20e%20quero%20conferir%20as%20op%C3%A7%C3%B5es%20de%202%C2%AA%20Gradua%C3%A7%C3%A3o.%20Minha%201%C2%AA%20gradua%C3%A7%C3%A3o%20%C3%A9%3A%20" target="_blank" rel="noopener">📲 Consultar minhas opções</a>
+    <a class="btn-wpp-card" href="https://wa.me/5574999575795?text=Ol%C3%A1%21%20Vi%20a%20Fatecie%20Black%20e%20quero%20conferir%20as%20op%C3%A7%C3%B5es%20de%202%C2%AA%20Gradua%C3%A7%C3%A3o.%20Minha%201%C2%AA%20gradua%C3%A7%C3%A3o%20%C3%A9%3A%20" target="_blank" rel="noopener">📲 Consultar minhas opções</a>
   </div>
 
 </div>
@@ -9259,7 +9261,7 @@ Copiar
       : 'Quero me matricular no curso de ' + titulo;
     var msg = encodeURIComponent(texto);
     document.getElementById('modalWpp').href =
-      'https://wa.me/5574981270882?text=' + msg;
+      'https://wa.me/' + ((window.CONTATO_SITE || {}).whatsapp || '5574999575795') + '?text=' + msg;
 
     document.getElementById('modalCurso').classList.add('aberto');
     document.body.style.overflow = 'hidden';
@@ -9351,8 +9353,7 @@ Copiar
 <footer>
   <p><strong>Polos Unifatecie EAD</strong> – Barra do Mendes e Ipupiara - BA</p>
   <p style="margin-top:8px;">
-    Barra do Mendes: <a href="https://wa.me/5574981270882" target="_blank">(74) 98127-0882</a> &nbsp;|&nbsp;
-    Ipupiara: <a href="https://wa.me/5574999575795" target="_blank">(74) 99957-5795</a>
+    <a href="https://wa.me/5574999575795" target="_blank" rel="noopener" data-contato-fixo>(74) 99957-5795</a>
   </p>
   <p style="margin-top:12px;font-size:.78rem;opacity:.6;">© 2026 Polos Unifatecie EAD. Todos os direitos reservados.</p>
 </footer>
