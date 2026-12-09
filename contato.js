@@ -14,8 +14,8 @@
 (function () {
   var CONTATOS = {
     williane: { nome: 'Williane', whatsapp: '5574999575795', completo: 'Williane Martins', cargo: 'Coordenação e Atendimento ao Aluno', foto: 'equipe/williane.jpg' },
-    mayara:   { nome: 'Mayara',   whatsapp: '5574981270882', completo: 'Mayara Fernandes', cargo: 'Setor de Matrículas', foto: '' },
-    karen:    { nome: 'Karen',    whatsapp: '5577981525817', completo: 'Karen Mirielly',   cargo: 'Setor de Matrículas', foto: '' },
+    mayara:   { nome: 'Mayara',   whatsapp: '5574981270882', completo: 'Mayara Fernandes', cargo: 'Setor de Matrículas', foto: 'equipe/mayara.jpg' },
+    karen:    { nome: 'Karen',    whatsapp: '5577981525817', completo: 'Karen Mirielly',   cargo: 'Setor de Matrículas', foto: 'equipe/karen.jpg' },
     monaliza: { nome: 'Monaliza', whatsapp: '5577981233560', completo: '',                 cargo: '',                    foto: '' },
   };
   var PADRAO = 'williane';
