@@ -9,13 +9,14 @@
    Para incluir alguém: acrescente uma linha em CONTATOS (código sem acento,
    em minúsculas, e o WhatsApp com 55 + DDD + número, só dígitos).
    A mesma lista monta a seção "Nossa equipe" (só no site padrão, sem código):
-   "foto" é o caminho da imagem (ex.: 'equipe/karen.jpg'); vazio mostra as iniciais. */
+   "completo" é o nome no card, "cargo" vai embaixo do nome e "foto" é o caminho
+   da imagem (ex.: 'equipe/karen.jpg'); sem foto, o card mostra a inicial. */
 (function () {
   var CONTATOS = {
-    williane: { nome: 'Williane', whatsapp: '5574999575795', foto: '' },
-    mayara:   { nome: 'Mayara',   whatsapp: '5574981270882', foto: '' },
-    karen:    { nome: 'Karen',    whatsapp: '5577981525817', foto: '' },
-    monaliza: { nome: 'Monaliza', whatsapp: '5577981233560', foto: '' },
+    williane: { nome: 'Williane', whatsapp: '5574999575795', completo: 'Williane Martins', cargo: 'Coordenação e Atendimento ao Aluno', foto: 'equipe/williane.jpg' },
+    mayara:   { nome: 'Mayara',   whatsapp: '5574981270882', completo: 'Mayara Fernandes', cargo: 'Setor de Matrículas', foto: '' },
+    karen:    { nome: 'Karen',    whatsapp: '5577981525817', completo: 'Karen Mirielly',   cargo: 'Setor de Matrículas', foto: '' },
+    monaliza: { nome: 'Monaliza', whatsapp: '5577981233560', completo: '',                 cargo: '',                    foto: '' },
   };
   var PADRAO = 'williane';
   var DIAS = 30;
@@ -64,7 +65,7 @@
       if (p.foto) {
         foto = document.createElement('img');
         foto.src = p.foto;
-        foto.alt = 'Foto de ' + p.nome;
+        foto.alt = 'Foto de ' + (p.completo || p.nome);
         foto.loading = 'lazy';
       } else {
         foto = document.createElement('span');
@@ -73,7 +74,10 @@
       }
       foto.className = 'equipe-foto';
       var nome = document.createElement('h3');
-      nome.textContent = p.nome;
+      nome.textContent = p.completo || p.nome;
+      var cargo = document.createElement('p');
+      cargo.className = 'equipe-cargo';
+      cargo.textContent = p.cargo || '';
       var tel = document.createElement('p');
       tel.className = 'equipe-tel';
       tel.textContent = telefone(p.whatsapp);
@@ -85,7 +89,7 @@
       botao.href = 'https://wa.me/' + p.whatsapp + '?text=' +
         encodeURIComponent('Olá, ' + p.nome + '! Vi a lista de cursos no site dos Polos UniFatecie e quero saber mais.');
       botao.textContent = '💬 Chamar no WhatsApp';
-      card.append(foto, nome, tel, botao);
+      card.append(foto, nome, cargo, tel, botao);
       lista.appendChild(card);
     });
   }

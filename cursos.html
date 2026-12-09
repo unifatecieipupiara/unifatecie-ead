@@ -870,14 +870,18 @@ Copiar
       margin-bottom: 6px;
     }
     .equipe-card h3 { font-size: 1.15rem; font-weight: 800; color: var(--white); }
+    .equipe-cargo { color: var(--primary); font-size: .85rem; font-weight: 700; line-height: 1.3; }
+    .equipe-cargo:empty { display: none; }
     .equipe-tel { color: var(--muted); font-size: .92rem; margin-bottom: 8px; }
-    .equipe-card .btn-wpp-card { width: 100%; }
+    .equipe-card .btn-wpp-card { width: 100%; margin-top: auto; white-space: nowrap; padding: 12px 14px; font-size: .9rem; }
+    .equipe-tel { margin-bottom: 12px; }
     @media (max-width: 600px) {
       .equipe-card {
         display: grid; grid-template-columns: 64px 1fr; align-items: center;
         column-gap: 14px; row-gap: 2px; padding: 14px; text-align: left;
       }
-      .equipe-foto { width: 64px; height: 64px; font-size: 1.6rem; margin: 0; grid-row: span 2; }
+      .equipe-foto { width: 72px; height: 72px; font-size: 1.7rem; margin: 0; grid-row: span 3; }
+      .equipe-card { grid-template-columns: 72px 1fr; }
       .equipe-card h3 { align-self: end; }
       .equipe-tel { align-self: start; margin: 0; }
       .equipe-card .btn-wpp-card { grid-column: 1 / -1; margin-top: 10px; }
