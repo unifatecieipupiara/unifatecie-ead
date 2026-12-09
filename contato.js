@@ -7,13 +7,15 @@
    menos os que têm data-contato-fixo (o rodapé, sempre com o contato da Williane).
    O site lembra de quem veio o lead por 30 dias (no navegador dele).
    Para incluir alguém: acrescente uma linha em CONTATOS (código sem acento,
-   em minúsculas, e o WhatsApp com 55 + DDD + número, só dígitos). */
+   em minúsculas, e o WhatsApp com 55 + DDD + número, só dígitos).
+   A mesma lista monta a seção "Nossa equipe" (só no site padrão, sem código):
+   "foto" é o caminho da imagem (ex.: 'equipe/karen.jpg'); vazio mostra as iniciais. */
 (function () {
   var CONTATOS = {
-    williane: { nome: 'Williane', whatsapp: '5574999575795' },
-    mayara:   { nome: 'Mayara',   whatsapp: '5574981270882' },
-    karen:    { nome: 'Karen',    whatsapp: '5577981525817' },
-    monaliza: { nome: 'Monaliza', whatsapp: '5577981233560' },
+    williane: { nome: 'Williane', whatsapp: '5574999575795', foto: '' },
+    mayara:   { nome: 'Mayara',   whatsapp: '5574981270882', foto: '' },
+    karen:    { nome: 'Karen',    whatsapp: '5577981525817', foto: '' },
+    monaliza: { nome: 'Monaliza', whatsapp: '5577981233560', foto: '' },
   };
   var PADRAO = 'williane';
   var DIAS = 30;
@@ -41,8 +43,55 @@
 
   var contato = CONTATOS[codigo];
   window.CONTATO_SITE = { codigo: codigo, nome: contato.nome, whatsapp: contato.whatsapp };
+  // Marca o site padrão logo no início (o CSS mostra "Nossa equipe" só nele, sem piscar).
+  if (codigo === PADRAO) document.documentElement.setAttribute('data-site-padrao', '');
+
+  function telefone(numero) {
+    var d = String(numero).replace(/^55/, '');
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+  }
+
+  // Seção "Nossa equipe": um card por pessoa da lista, com foto (ou iniciais) e WhatsApp.
+  function montarEquipe() {
+    var lista = document.getElementById('equipeLista');
+    if (!lista || codigo !== PADRAO) return;
+    lista.innerHTML = '';
+    Object.keys(CONTATOS).forEach(function (id) {
+      var p = CONTATOS[id];
+      var card = document.createElement('article');
+      card.className = 'equipe-card';
+      var foto;
+      if (p.foto) {
+        foto = document.createElement('img');
+        foto.src = p.foto;
+        foto.alt = 'Foto de ' + p.nome;
+        foto.loading = 'lazy';
+      } else {
+        foto = document.createElement('span');
+        foto.setAttribute('aria-hidden', 'true');
+        foto.textContent = p.nome.charAt(0).toUpperCase();
+      }
+      foto.className = 'equipe-foto';
+      var nome = document.createElement('h3');
+      nome.textContent = p.nome;
+      var tel = document.createElement('p');
+      tel.className = 'equipe-tel';
+      tel.textContent = telefone(p.whatsapp);
+      var botao = document.createElement('a');
+      botao.className = 'btn-wpp-card';
+      botao.target = '_blank';
+      botao.rel = 'noopener';
+      botao.setAttribute('data-contato-fixo', ''); // cada card vai para a própria pessoa
+      botao.href = 'https://wa.me/' + p.whatsapp + '?text=' +
+        encodeURIComponent('Olá, ' + p.nome + '! Vi a lista de cursos no site dos Polos UniFatecie e quero saber mais.');
+      botao.textContent = '💬 Chamar no WhatsApp';
+      card.append(foto, nome, tel, botao);
+      lista.appendChild(card);
+    });
+  }
 
   function aplicar() {
+    montarEquipe();
     // Botões e links de WhatsApp → contato do link (menos os fixos, como o rodapé).
     var links = document.querySelectorAll('a[href*="wa.me/"]:not([data-contato-fixo])');
     for (var i = 0; i < links.length; i++) {

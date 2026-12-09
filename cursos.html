@@ -847,6 +847,42 @@ Copiar
   box-shadow: 0 6px 18px rgba(0,0,0,.12);
 }
 
+    /* ===== NOSSA EQUIPE (só no site padrão, sem ?c=; os cards vêm de contato.js) ===== */
+    .equipe { display: none; max-width: 1100px; margin: 12px auto 56px; padding: 0 20px; text-align: center; }
+    html[data-site-padrao] .equipe { display: block; }
+    .equipe h2 { font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .equipe-sub { color: var(--muted); font-size: .95rem; margin-bottom: 18px; }
+    .equipe .divider { margin-bottom: 24px; }
+    .equipe-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .equipe-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 14px;
+      padding: 22px 16px 18px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .equipe-foto {
+      width: 96px; height: 96px; border-radius: 50%;
+      object-fit: cover; border: 3px solid var(--primary); background: #262626;
+      display: grid; place-items: center;
+      font-size: 2.3rem; font-weight: 900; color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .equipe-card h3 { font-size: 1.15rem; font-weight: 800; color: var(--white); }
+    .equipe-tel { color: var(--muted); font-size: .92rem; margin-bottom: 8px; }
+    .equipe-card .btn-wpp-card { width: 100%; }
+    @media (max-width: 600px) {
+      .equipe-card {
+        display: grid; grid-template-columns: 64px 1fr; align-items: center;
+        column-gap: 14px; row-gap: 2px; padding: 14px; text-align: left;
+      }
+      .equipe-foto { width: 64px; height: 64px; font-size: 1.6rem; margin: 0; grid-row: span 2; }
+      .equipe-card h3 { align-self: end; }
+      .equipe-tel { align-self: start; margin: 0; }
+      .equipe-card .btn-wpp-card { grid-column: 1 / -1; margin-top: 10px; }
+    }
+
     /* ===== FOOTER ===== */
     footer {
       background: #000;
@@ -9089,6 +9125,14 @@ Copiar
 
 </div><!-- /cursos-container -->
 </div><!-- /filtros-section -->
+
+<!-- ===== NOSSA EQUIPE (só no site padrão; os cards vêm da lista de contato.js) ===== -->
+<section class="equipe" id="equipe" aria-labelledby="equipeTitulo">
+  <h2 id="equipeTitulo">Nossa equipe</h2>
+  <p class="equipe-sub">Fale direto com quem vai te ajudar na sua matrícula.</p>
+  <div class="divider"></div>
+  <div class="equipe-grade" id="equipeLista"></div>
+</section>
     
 <!-- MODAL DE CURSO -->
 <div class="modal-overlay" id="modalCurso" onclick="fecharModalFora(event)">
