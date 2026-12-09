@@ -5,7 +5,8 @@
      .../index.html?c=karen     → WhatsApp da Karen (vale para as duas páginas)
    Todos os botões de WhatsApp do site passam a ir para o contato do link,
    menos os que têm data-contato-fixo (o rodapé, sempre com o contato da Williane).
-   O site lembra de quem veio o lead por 30 dias (no navegador dele).
+   Vale só o link aberto: sem ?c= na página, é sempre o contato da Williane
+   (os links entre as páginas do site levam o código junto).
    Para incluir alguém: acrescente uma linha em CONTATOS (código sem acento,
    em minúsculas, e o WhatsApp com 55 + DDD + número, só dígitos).
    A mesma lista monta a seção "Nossa equipe" (só no site padrão, sem código):
@@ -15,34 +16,23 @@
    no index.html e no cursos.html, para os navegadores buscarem a versão nova. */
 (function () {
   var CONTATOS = {
-    williane: { nome: 'Williane', whatsapp: '5574999575795', completo: 'Williane Martins', cargo: 'Coordenação e Atendimento ao Aluno', foto: 'equipe/williane.jpg' },
+    williane: { nome: 'Williane', whatsapp: '5574999575795', completo: 'Williane Martins', cargo: 'Coordenação e Atendimento ao Aluno', foto: 'equipe/williane.jpg?v=2' },
     mayara:   { nome: 'Mayara',   whatsapp: '5574981270882', completo: 'Mayara Fernandes', cargo: 'Setor de Matrículas', foto: 'equipe/mayara.jpg' },
     karen:    { nome: 'Karen',    whatsapp: '5577981525817', completo: 'Karen Mirielly',   cargo: 'Setor de Matrículas', foto: 'equipe/karen.jpg' },
     monaliza: { nome: 'Monaliza', whatsapp: '5577981233560', completo: 'Monaliza',         cargo: 'Setor de Matrículas', foto: '' },
   };
   var PADRAO = 'williane';
-  var DIAS = 30;
-  var CHAVE = 'contato-site';
 
   function normalizar(v) {
     return String(v || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
   }
 
-  function lerSalvo() {
-    try {
-      var d = JSON.parse(localStorage.getItem(CHAVE));
-      if (d && CONTATOS[d.c] && Date.now() - d.em < DIAS * 86400000) return d.c;
-    } catch (e) { /* navegador sem armazenamento: segue com o padrão */ }
-    return null;
-  }
+  // Apaga a lembrança de 30 dias que a versão anterior do site guardava no navegador.
+  try { localStorage.removeItem('contato-site'); } catch (e) { /* navegador sem armazenamento */ }
 
   var codigo = null;
   try { codigo = normalizar(new URLSearchParams(location.search).get('c')); } catch (e) { /* navegador antigo */ }
-  if (codigo && CONTATOS[codigo]) {
-    try { localStorage.setItem(CHAVE, JSON.stringify({ c: codigo, em: Date.now() })); } catch (e) { /* ok */ }
-  } else {
-    codigo = lerSalvo() || PADRAO;
-  }
+  if (!codigo || !CONTATOS[codigo]) codigo = PADRAO;
 
   var contato = CONTATOS[codigo];
   window.CONTATO_SITE = { codigo: codigo, nome: contato.nome, whatsapp: contato.whatsapp };
