@@ -10,7 +10,9 @@
    em minúsculas, e o WhatsApp com 55 + DDD + número, só dígitos).
    A mesma lista monta a seção "Nossa equipe" (só no site padrão, sem código):
    "completo" é o nome no card, "cargo" vai embaixo do nome e "foto" é o caminho
-   da imagem (ex.: 'equipe/karen.jpg'); sem foto, o card mostra a inicial. */
+   da imagem (ex.: 'equipe/karen.jpg'); sem foto, o card mostra a inicial.
+   IMPORTANTE: depois de mudar este arquivo, troque o número em "contato.js?v=..."
+   no index.html e no cursos.html, para os navegadores buscarem a versão nova. */
 (function () {
   var CONTATOS = {
     williane: { nome: 'Williane', whatsapp: '5574999575795', completo: 'Williane Martins', cargo: 'Coordenação e Atendimento ao Aluno', foto: 'equipe/williane.jpg' },
