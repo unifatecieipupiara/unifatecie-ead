@@ -107,7 +107,7 @@
       box-shadow: 5px 5px 0 var(--primary-sombra);
     }
     .preco-nota { flex-basis: 100%; font-size: .72rem; color: var(--muted); }
-    [data-ate][hidden], [data-desde][hidden], #modalPrecoPorRotulo[hidden] { display: none !important; }
+    #modalPrecoPorRotulo[hidden] { display: none !important; }
     header h1 {
       font-size: clamp(1.4rem, 4.2vw, 2.3rem);
       font-weight: 900;
@@ -1008,7 +1008,7 @@ Copiar
   <ul class="beneficios">
     <li><strong>Matrícula</strong> por R$ 9,90</li>
     <li><strong>Mensalidades</strong> a partir de R$ 76,50</li>
-    <li data-ate="2026-12-28"><strong>1ª mensalidade</strong> em janeiro para matrículas até 28/12</li>
+    <li><strong>1ª mensalidade</strong> em janeiro</li>
     <li><strong>Válido</strong> de 14/12/2026 a 28/02/2027</li>
   </ul>
   <div class="contagem" id="contagem" hidden>
@@ -1074,7 +1074,7 @@ Copiar
 <div class="faixa-campanha">
   🔥 <strong>Campanha 70% OFF:</strong> mensalidades da Graduação com <strong>70% de desconto</strong>,
   a partir de <strong>R$ 76,50/mês</strong>. Toque em uma área para ver os cursos.
-  <small>Desconto calculado sobre o valor integral da mensalidade. <strong>Matrícula R$ 9,90</strong> em todos os cursos. Valores com desconto de pontualidade, para pagamento até o vencimento. <span data-ate="2026-12-28">1ª mensalidade em janeiro para matrículas até 28/12/2026 (depois, em fevereiro). </span><span data-desde="2026-12-29" hidden>1ª mensalidade em fevereiro. </span>Campanha válida de 14/12/2026 a 28/02/2027.</small>
+  <small>Desconto calculado sobre o valor integral da mensalidade. <strong>Matrícula R$ 9,90</strong> em todos os cursos. Valores com desconto de pontualidade, para pagamento até o vencimento. 1ª mensalidade em janeiro. Campanha válida de 14/12/2026 a 28/02/2027.</small>
 </div>
 
 <!-- SAÚDE -->
@@ -3294,7 +3294,7 @@ Copiar
           <span><strong>TCC:</strong> Não</span>
           <span><strong>Matrícula:</strong> R$ 9,90</span>
           <span><strong>Mensalidade:</strong> <b class="info-card-preco">R$ 112,20</b> com pontualidade (70% OFF)</span>
-          <span><strong>1ª mensalidade:</strong> <span data-ate="2026-12-28">Janeiro (matrículas até 28/12)</span><span data-desde="2026-12-29" hidden>Fevereiro</span></span>
+          <span><strong>1ª mensalidade:</strong> Janeiro</span>
         </div>
         <p>💡 Valor com desconto de pontualidade (pagamento até o vencimento). Pode haver reajuste anual ao longo do curso.</p>
         <p class="info-card-aviso">⚠️ Pré-requisito: portador de diploma de licenciatura (conforme regulamento).</p>
@@ -9286,7 +9286,7 @@ Copiar
       document.getElementById('modalPrecoPor').textContent = oferta[3];
       document.getElementById('modalPrecoSufixo').textContent = grad ? '/mês' : '';
       document.getElementById('modalPrecoNota').textContent = grad
-        ? 'Matrícula R$ 9,90 · 1ª mensalidade em ' + primeiraMensalidade() + ' · com desconto de pontualidade'
+        ? 'Matrícula R$ 9,90 · 1ª mensalidade em ' + PRIMEIRA_MENSALIDADE + ' · com desconto de pontualidade'
         : 'Matrícula grátis (taxa de 1x R$ 29,90 isenta)';
       preco.hidden = false;
     } else {
@@ -9358,26 +9358,12 @@ Copiar
     // Garante que a aba inicial esteja ativa e visível
     mudarTab(tabAtual); // Chama mudarTab para a aba inicial
 
-    aplicarDatas();
     iniciarContagem();
   });
 
-  // ── Textos que dependem da data ─────────────────────────────
-  // 1ª mensalidade: janeiro para matrículas até 28/12/2026; depois, fevereiro.
-  // Elementos com data-ate="AAAA-MM-DD" somem depois da data; com data-desde, aparecem a partir dela.
-  var VIRADA_MENSALIDADE = '2026-12-28';
-  function hojeISO() {
-    var d = new Date();
-    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  }
-  function primeiraMensalidade() {
-    return hojeISO() <= VIRADA_MENSALIDADE ? 'janeiro' : 'fevereiro';
-  }
-  function aplicarDatas() {
-    var hoje = hojeISO();
-    document.querySelectorAll('[data-ate]').forEach(function (el) { el.hidden = hoje > el.getAttribute('data-ate'); });
-    document.querySelectorAll('[data-desde]').forEach(function (el) { el.hidden = hoje < el.getAttribute('data-desde'); });
-  }
+  // ── 1ª mensalidade da Graduação (modal do curso) ──────────
+  // Para mudar o mês, troque aqui e nos textos do topo, do aviso da aba e da 2ª Graduação.
+  var PRIMEIRA_MENSALIDADE = 'janeiro';
 
   // ── Contagem regressiva da campanha 70% OFF ─────────────────
   // Fim da campanha: 28/02/2027 às 23:59:59 (horário da Bahia, UTC-3).
